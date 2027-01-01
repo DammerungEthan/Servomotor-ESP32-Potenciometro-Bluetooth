@@ -1,63 +1,118 @@
-# ESP32 + Servomotor SG90
+<div align="center">
 
-Proyecto que permite controlar un servomotor SG90 mediante una placa ESP32 utilizando dos métodos independientes:
+# 🦾 Servomotor SG90 con ESP32
 
-1. **Control con potenciómetro:** permite modificar el ángulo del servomotor girando un potenciómetro.
-2. **Control mediante Bluetooth:** permite enviar un ángulo desde un celular Android al ESP32 para posicionar el servomotor.
+**Controla un servo de 0° a 180° girando una perilla o desde tu celular**
 
-Cada método cuenta con su propio programa (`.ino`). Se debe cargar únicamente uno de ellos a la vez en el ESP32.
+![ESP32](https://img.shields.io/badge/ESP32-WROOM--32-E7352C?style=for-the-badge&logo=espressif&logoColor=white)
+![Arduino](https://img.shields.io/badge/Arduino_IDE-00878F?style=for-the-badge&logo=arduino&logoColor=white)
+![Bluetooth](https://img.shields.io/badge/Bluetooth_Cl%C3%A1sico-0082FC?style=for-the-badge&logo=bluetooth&logoColor=white)
+![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 
-## Archivos del proyecto
+[Conexiones](#-conexiones) · [Instalación](#-instalación) · [Uso por Bluetooth](#-control-por-bluetooth) · [Consideraciones](#%EF%B8%8F-consideraciones)
 
-| Archivo | Descripción |
+</div>
+
+---
+
+## ✨ Dos formas de control
+
+| 🎛️ Potenciómetro | 📱 Bluetooth |
 |---|---|
-| `servo_potenciometro.ino` | Programa para controlar el servomotor mediante un potenciómetro. |
-| `servo_bluetooth.ino` | Programa para controlar el servomotor desde un celular Android mediante Bluetooth. |
-| `README.md` | Documentación del proyecto, descripción y conexiones. |
+| Gira la perilla y el servo sigue el movimiento. | Envía un ángulo desde un celular Android. |
+| [`servo_potenciometro.ino`](servo_potenciometro.ino) | [`servo_bluetooth.ino`](servo_bluetooth.ino) |
 
-## Tabla de conexiones
+> [!IMPORTANT]
+> Cada método tiene su propio programa. Carga **solo uno a la vez** en el ESP32.
 
-| Componente | Cable / Terminal | Conexión ESP32 |
+## 🧰 Materiales
+
+- Placa ESP32 (ESP32-WROOM-32)
+- Servomotor SG90
+- Fuente externa regulada de 5 V
+- Cables jumper y protoboard
+- Potenciómetro *(solo para el control con perilla)*
+- Celular Android *(solo para el control Bluetooth)*
+
+## 🔌 Conexiones
+
+> Los diagramas son esquemáticos: la posición de los pines cambia según el modelo de placa. Guíate por el nombre impreso en cada pin.
+
+### 🎛️ Con potenciómetro
+
+<p align="center">
+  <img src="images/conexion_potenciometro.png" alt="Diagrama de conexión: potenciómetro en GPIO 34, servo en GPIO 18 y fuente externa de 5 V con GND común" width="850">
+</p>
+
+### 📱 Con Bluetooth
+
+<p align="center">
+  <img src="images/conexion_bluetooth.png" alt="Diagrama de conexión: celular enlazado por Bluetooth al ESP32, servo en GPIO 18 y fuente externa de 5 V con GND común" width="850">
+</p>
+
+### 📋 Tabla de pines
+
+| Componente | Cable / Terminal | Conexión |
 |---|---|---|
-| Servomotor SG90 | Marrón (GND) | GND común |
-| Servomotor SG90 | Rojo (VCC) | Fuente externa de 5 V |
-| Servomotor SG90 | Naranja (Señal) | GPIO 18 |
+| Servo SG90 | 🟤 Marrón (GND) | GND común |
+| Servo SG90 | 🔴 Rojo (VCC) | Fuente externa de 5 V |
+| Servo SG90 | 🟠 Naranja (señal) | GPIO 18 |
 | Potenciómetro | Terminal central | GPIO 34 |
 | Potenciómetro | Terminal exterior | GND |
 | Potenciómetro | Terminal exterior | 3.3 V |
 
-## Conexión Bluetooth
+## 🚀 Instalación
 
-Para controlar el servomotor desde el celular se utiliza la aplicación [Arduino Bluetooth Controller](https://play.google.com/store/search?q=arduino+bluetooth+controller&c=apps).
+1. Instala el [Arduino IDE](https://www.arduino.cc/en/software).
+2. Agrega el soporte para placas **esp32** (de Espressif Systems) desde el Gestor de placas.
+3. Instala la librería **ESP32Servo** desde el Gestor de librerías.
+4. Abre el programa que quieras usar, selecciona tu placa y puerto, y súbelo.
 
-### Pasos para conectar
+> [!TIP]
+> Abre el Monitor Serie a **9600 baudios** para ver las lecturas y los ángulos.
 
-1. Cargar el programa `servo_bluetooth.ino` en el ESP32.
-2. Mantener el ESP32 encendido y activar el Bluetooth del celular.
-3. Abrir la aplicación Arduino Bluetooth Controller.
-4. Seleccionar **Plugins** para acceder a los dispositivos Bluetooth.
-5. Buscar y seleccionar `ESP32_Servo` para establecer la conexión.
-6. Una vez conectado, entrar en la opción **Terminal**.
-7. Escribir un número entre `0` y `180` en el campo de envío.
-8. Enviar el número utilizando la opción de envío o Enter
+## 📱 Control por Bluetooth
 
-### Comandos de control
+Se usa la aplicación [Arduino Bluetooth Controller](https://play.google.com/store/search?q=arduino+bluetooth+controller&c=apps).
 
-| Comando enviado | Movimiento del servomotor |
-|---|---|
+1. Carga `servo_bluetooth.ino` en el ESP32.
+2. Deja el ESP32 encendido y activa el Bluetooth del celular.
+3. Abre la aplicación.
+4. Selecciona **Plugins** para acceder a los dispositivos Bluetooth.
+5. Busca `ESP32_Servo` y conéctate.
+6. Entra en **Terminal**.
+7. Escribe un número entre `0` y `180`.
+8. Envíalo con el botón de envío o con Enter.
+
+### 🎮 Comandos
+
+Puedes enviar cualquier número entero de `0` a `180`. Los valores mayores se ignoran.
+
+| Envías | El servo se mueve a |
+|:---:|:---:|
 | `0` | 0° |
 | `45` | 45° |
-| `90` | 90° |
+| `90` | 90° *(posición inicial)* |
 | `135` | 135° |
 | `180` | 180° |
 
-## Consideraciones
+El ESP32 responde `Angulo recibido: <valor>` para confirmar cada movimiento.
 
-- El servomotor debe alimentarse con una fuente externa regulada de 5 V.
-- Conectar el GND de la fuente externa al GND del ESP32 para compartir tierra común.
-- Los terminales exteriores del potenciómetro pueden intercambiarse; esto solo cambia el sentido de giro.
-- El potenciómetro únicamente se necesita para el programa `servo_potenciometro.ino`.
-- Para `servo_bluetooth.ino` se necesita un celular y la aplicación Arduino Bluetooth Control.
-- El control Bluetooth utiliza Bluetooth clásico (SPP), compatible con placas ESP32-WROOM-32.
+## ⚠️ Consideraciones
 
+- Alimenta el servo con una **fuente externa regulada de 5 V**.
+- Une el **GND de la fuente con el GND del ESP32** (tierra común).
+- Conecta el potenciómetro a **3.3 V, no a 5 V**: los pines del ESP32 no toleran 5 V.
+- Si intercambias los terminales exteriores del potenciómetro, solo cambia el sentido de giro.
+- El Bluetooth es clásico (SPP): funciona en el ESP32-WROOM-32, pero no en modelos como ESP32-S2, S3 o C3.
 
+## 📂 Estructura del proyecto
+
+```text
+├── images/
+│   ├── conexion_potenciometro.png
+│   └── conexion_bluetooth.png
+├── servo_potenciometro.ino
+├── servo_bluetooth.ino
+└── README.md
+```
